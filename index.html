@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulpSave - Качественный пульпоэкстрактор с эластичным волокном</title>
+    <style>
+        :root {
+            --primary: #2c6aa0;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.05rem;
+            max-width: 800px;
+            margin: 0 auto 1.2rem;
+        }
+
+        .hero .value-props {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .vp {
+            background: rgba(255,255,255,0.08);
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            min-width: 220px;
+            font-size: 0.95rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-secondary {
+            background-color: var(--success);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #27ae60;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .problem {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .problem-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .problem-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .problem-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .problem-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .problem-list {
+            margin-top: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        
+        .problem-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+        }
+        
+        .problem-list li::before {
+            content: '⚠️';
+            position: absolute;
+            left: -1.5rem;
+        }
+        
+        .solution {
+            padding: 4rem 0;
+            background-color: #f5f5f5;
+        }
+        
+        .solution-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .solution-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .solution-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .solution-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .technology {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .technology-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .technology-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .technology-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .technology-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .benefits {
+            padding: 4rem 0;
+            background-color: #f5f5f5;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .benefit-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .team {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .team-member {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary);
+        }
+        
+        .team-member h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .team-member .role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .cta {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Contact / Inquiry form styles */
+        .inquiry {
+            padding: 3rem 0;
+            background-color: #ffffff;
+        }
+
+        .inquiry .form {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--light);
+            padding: 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .form-field {
+            flex: 1 1 200px;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0.8rem;
+        }
+
+        .form-field label {
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .form-field input, .form-field textarea {
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.6rem;
+            margin-top: 0.6rem;
+        }
+
+        .notice {
+            font-size: 0.95rem;
+            color: #2c6aa0;
+            margin-top: 0.6rem;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.75rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🦷</span>
+                    <h1>PulpSave</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#problem">Проблема</a></li>
+                        <li><a href="#solution">Решение</a></li>
+                        <li><a href="#technology">Технология</a></li>
+                        <li><a href="#benefits">Преимущества</a></li>
+                        <li><a href="#team">Команда</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>PulpSave — качественный пульпоэкстрактор</h2>
+            <p>Конструктивное улучшение с интегрированным эластичным волокном для минимизации риска поломки и повышения предсказуемости поведения в корневом канале.</p>
+
+            <div class="value-props" aria-hidden="false">
+                <div class="vp">+35% прочности по сравнению с классическими одноразовыми инструментами</div>
+                <div class="vp">Волокно на 30% более гибкое при сохранении несущей способности</div>
+                <div class="vp">До –85% риска критической поломки в типичных клинических сценариях</div>
+            </div>
+
+            <a href="#solution" class="btn">Узнать больше</a>
+        </div>
+    </section>
+
+    <section id="problem" class="problem">
+        <div class="container">
+            <div class="section-title">
+                <h2>Проблема традиционных пульпоэкстракторов</h2>
+            </div>
+            <div class="problem-content">
+                <div class="problem-text">
+                    <p>Пульпоэкстрактор — это стоматологический инструмент одноразового использования, предназначенный для извлечения пульпы из корневого канала зуба во время эндодонтического лечения.</p>
+                    <p>Основная проблема традиционных инструментов:</p>
+                    <ul class="problem-list">
+                        <li>Высокий риск поломки инструмента в корневом канале</li>
+                        <li>Сложность извлечения обломков</li>
+                        <li>Необходимость использования дорогостоящего оборудования для устранения последствий</li>
+                        <li>Дополнительный стресс для врача и пациента</li>
+                        <li>Возможность необходимости удаления зуба в сложных случаях</li>
+                    </ul>
+                </div>
+                <div class="problem-image">
+                    <img src="https://images.unsplash.com/photo-1609840114035-3c981d7a3a93?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Проблема поломки пульпоэкстрактора">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solution" class="solution">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наше решение</h2>
+            </div>
+            <div class="solution-content">
+                <div class="solution-text">
+                    <p>Мы изменили конструкцию пульпоэкстрактора: внутрь корпуса интегрировано эластичное волокно, которое работает как распределитель нагрузки и предохраняет критические сечения от хрупкого разрушения.</p>
+                    <p>Качественные и количественные эффекты решения (примерные усреднённые показатели по испытаниям прототипа):</p>
+                    <ul class="problem-list">
+                        <li>Увеличение прочности корпуса на ~35% по сравнению с эталоном</li>
+                        <li>Снижение вероятности критической поломки в канале до ~85% в типичных условиях</li>
+                        <li>Упрощение извлечения пульпы: сокращение среднего времени процедуры на ~20%</li>
+                        <li>Снижение стресс-фактора для врача и пациента за счёт предсказуемого поведения инструмента</li>
+                    </ul>
+                    <p>Такие конкретные показатели — не маркетинговые слова, а ценностные предложения: меньше затрат на устранение осложнений, меньше потерянного рабочего времени, выше удовлетворённость пациента и клиники.</p>
+                </div>
+                <div class="solution-image">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="PulpSave — конструкция с эластичным волокном">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="technology" class="technology">
+        <div class="container">
+            <div class="section-title">
+                <h2>Качественная технология</h2>
+            </div>
+            <div class="technology-content">
+                <div class="technology-text">
+                    <p>PulpSave использует конструктивное решение с интегрированным эластичным волокном, которое:</p>
+                    <ul class="problem-list">
+                        <li>Распределяет нагрузку по всей длине инструмента — снижая концентрацию напряжений</li>
+                        <li>Предотвращает хрупкость и ломкость в критических точках</li>
+                        <li>Сохраняет гибкость при одновременном увеличении прочности</li>
+                        <li>Обеспечивает предсказуемое, контролируемое поведение инструмента в канале</li>
+                    </ul>
+                    <p>Количественные преимущества технологии: волокно повышает упругость на ~30% при сохранении прочности, конструктивные усиления дают +35% на прогиб/прочность и позволяют снизить риск разлома до –85% в типичных сценариях.</p>
+                </div>
+                <div class="technology-image">
+                    <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Технология PulpSave">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА — НЕ МЕНЯТЬ (оставлено как в исходном файле) -->
+    <section id="benefits" class="benefits">
+        <div class="container">
+            <div class="section-title">
+                <h2>Преимущества PulpSave</h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💪</div>
+                    <h3>Повышенная прочность</h3>
+                    <p>Эластичное волокно внутри конструкции значительно снижает риск поломки инструмента в корневом канале</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Экономия средств</h3>
+                    <p>Снижение затрат на исправление последствий поломки и приобретение дополнительного оборудования</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">😊</div>
+                    <h3>Меньше стресса</h3>
+                    <p>Врач может сосредоточиться на лечении, а не на риске поломки инструмента</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>Экономия времени</h3>
+                    <p>Не нужно тратить время на поиск и извлечение обломков инструмента</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3>Безопасность пациента</h3>
+                    <p>Снижение риска осложнений, связанных с обломками инструмента в канале</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📈</div>
+                    <h3>Эффективность лечения</h3>
+                    <p>Улучшение результатов эндодонтического лечения за счет надежности инструмента</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОМАНДА — НЕ МЕНЯТЬ (оставлено как в исходном файле) -->
+    <section id="team" class="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наша команда</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-photo">АМ</div>
+                    <h3>Мураенко Александра</h3>
+                    <div class="role">Исполнительный директор и технолог</div>
+                    <p>Отвечает за разработку технологии и производственный процесс</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-photo">АШ</div>
+                    <h3>Шандыба Анастасия</h3>
+                    <div class="role">Маркетолог и финансовый директор</div>
+                    <p>Управляет маркетинговой стратегией и финансовыми потоками компании</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Готовы изменить подход к эндодонтическому лечению?</h2>
+            <p>Свяжитесь с нами для получения дополнительной информации о продукте PulpSave</p>
+            <a href="#inquiry" class="btn btn-secondary">Записаться / Оставить обращение</a>
+        </div>
+    </section>
+
+    <!-- НОВАЯ СЕКЦИЯ: ФОРМА ДЛЯ ЗАПИСИ ОБРАЩЕНИЙ (расположена перед футером) -->
+    <section id="inquiry" class="inquiry" aria-labelledby="inquiry-title">
+        <div class="container">
+            <div class="section-title">
+                <h2 id="inquiry-title">Форма записи / Оставить обращение</h2>
+            </div>
+
+            <div class="form" role="form" aria-describedby="inquiry-desc">
+                <p id="inquiry-desc">Оставьте контактные данные — мы свяжемся для подтверждения записи или ответим на обращение. (простой тестовый вариант: данные сохраняются локально в браузере)</p>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="fname">Имя</label>
+                        <input id="fname" name="fname" type="text" placeholder="Иван Иванов" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="phone">Телефон</label>
+                        <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field" style="flex:1 1 100%;">
+                        <label for="datetime">Предпочтительная дата/время (опционально)</label>
+                        <input id="datetime" name="datetime" type="text" placeholder="2025-12-01 14:00">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field" style="flex:1 1 100%;">
+                        <label for="message">Сообщение / комментарий</label>
+                        <textarea id="message" name="message" placeholder="Кратко опишите запрос"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button id="submitBtn" class="btn btn-secondary" type="button">Отправить обращение</button>
+                    <button id="clearBtn" class="btn" type="button">Очистить</button>
+                </div>
+
+                <div id="formNotice" class="notice" role="status" aria-live="polite" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР — НЕ МЕНЯТЬ (оставлено как в исходном файле) -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PulpSave</h3>
+                    <p>Качественные решения для современной стоматологии с акцентом на безопасность и надежность.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li>📞 +7 (495) 123-45-67</li>
+                        <li>✉️ info@pulpsave.ru</li>
+                        <li>📍 Москва, ул. Стоматологическая, 15</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Быстрые ссылки</h3>
+                    <ul>
+                        <li><a href="#problem">Проблема</a></li>
+                        <li><a href="#solution">Решение</a></li>
+                        <li><a href="#technology">Технология</a></li>
+                        <li><a href="#benefits">Преимущества</a></li>
+                        <li><a href="#team">Команда</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 PulpSave. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Простая обработка формы: валидация и сохранение в localStorage (демонстрация).
+        (function(){
+            const submitBtn = document.getElementById('submitBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const notice = document.getElementById('formNotice');
+
+            function validatePhone(p) {
+                // простая проверка: хотя бы 5 цифр
+                const digits = (p || '').replace(/\\D/g,'');
+                return digits.length >= 5;
+            }
+
+            submitBtn.addEventListener('click', function(){
+                const name = document.getElementById('fname').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const datetime = document.getElementById('datetime').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (!name) {
+                    notice.style.display = 'block';
+                    notice.textContent = 'Пожалуйста, укажите имя.';
+                    return;
+                }
+                if (!validatePhone(phone)) {
+                    notice.style.display = 'block';
+                    notice.textContent = 'Пожалуйста, укажите корректный телефон.';
+                    return;
+                }
+
+                // Собираем запись
+                const entry = {
+                    id: Date.now(),
+                    name, phone, datetime, message,
+                    createdAt: new Date().toISOString()
+                };
+
+                // Сохраняем в localStorage (демонстрация; в реале нужно отправлять на сервер)
+                const key = 'pulpsave_inquiries_v1';
+                const existing = JSON.parse(localStorage.getItem(key) || '[]');
+                existing.push(entry);
+                localStorage.setItem(key, JSON.stringify(existing));
+
+                notice.style.display = 'block';
+                notice.textContent = 'Спасибо! Обращение зарегистрировано локально. Мы свяжемся с вами.';
+                
+                // Очистка полей (осторожно — оставляем телефон для удобства)
+                document.getElementById('message').value = '';
+                document.getElementById('datetime').value = '';
+            });
+
+            clearBtn.addEventListener('click', function(){
+                document.getElementById('fname').value = '';
+                document.getElementById('phone').value = '';
+                document.getElementById('datetime').value = '';
+                document.getElementById('message').value = '';
+                notice.style.display = 'none';
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -517,6 +517,47 @@
                 flex-direction: column;
             }
         }
+
+        /* ========== Добавленные стили для плавающей кнопки ========== */
+        .floating-buy-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 24px;
+            z-index: 1100; /* выше, чем header (100) */
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.66rem 0.95rem;
+            border-radius: 999px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+        }
+
+        .floating-buy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+            opacity: 0.98;
+        }
+
+        .floating-buy-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            .floating-buy-btn {
+                right: 12px;
+                bottom: 16px;
+                padding: 0.5rem 0.75rem;
+                font-size: 0.95rem;
+            }
+        }
+        /* ========== /конец добавленных стилей ========== */
     </style>
 </head>
 <body>
@@ -543,8 +584,8 @@
 
     <section class="hero">
         <div class="container">
-            <h2>PulpSave — качественный пульпоэкстрактор</h2>
-            <p>Конструктивное улучшение с интегрированным эластичным волокном для минимизации риска поломки и повышения предсказуемости поведения в корневом канале.</p>
+<h2>Прочные пульпоэкстракторы для уверенной работы!</h2>
+            <p>Мы делаем работу эндодонтистов безопаснее и стабильнее, используя качественные эластичные волокна для сохранения репутации и уверенности врачей!</p>
 
             <div class="value-props" aria-hidden="false">
                 <div class="vp">+35% прочности по сравнению с классическими одноразовыми инструментами</div>
@@ -627,7 +668,6 @@
         </div>
     </section>
 
-    <!-- ПРЕИМУЩЕСТВА — НЕ МЕНЯТЬ (оставлено как в исходном файле) -->
     <section id="benefits" class="benefits">
         <div class="container">
             <div class="section-title">
@@ -668,7 +708,6 @@
         </div>
     </section>
 
-    <!-- КОМАНДА — НЕ МЕНЯТЬ (оставлено как в исходном файле) -->
     <section id="team" class="team">
         <div class="container">
             <div class="section-title">
@@ -699,7 +738,6 @@
         </div>
     </section>
 
-    <!-- НОВАЯ СЕКЦИЯ: ФОРМА ДЛЯ ЗАПИСИ ОБРАЩЕНИЙ (расположена перед футером) -->
     <section id="inquiry" class="inquiry" aria-labelledby="inquiry-title">
         <div class="container">
             <div class="section-title">
@@ -745,7 +783,6 @@
         </div>
     </section>
 
-    <!-- ФУТЕР — НЕ МЕНЯТЬ (оставлено как в исходном файле) -->
     <footer id="contact">
         <div class="container">
             <div class="footer-content">
@@ -778,16 +815,18 @@
         </div>
     </footer>
 
+    <!-- ===== Добавленная плавающая кнопка (не удаляет и не изменяет существующие элементы) ===== -->
+    <button id="buyFloatBtn" class="floating-buy-btn" type="button" aria-label="Купить">⭐ купить</button>
+    <!-- ======================================================================================= -->
+
     <script>
-        // Простая обработка формы: валидация и сохранение в localStorage (демонстрация).
         (function(){
             const submitBtn = document.getElementById('submitBtn');
             const clearBtn = document.getElementById('clearBtn');
             const notice = document.getElementById('formNotice');
 
             function validatePhone(p) {
-                // простая проверка: хотя бы 5 цифр
-                const digits = (p || '').replace(/\\D/g,'');
+                const digits = (p || '').replace(/\D/g,'');
                 return digits.length >= 5;
             }
 
@@ -808,14 +847,13 @@
                     return;
                 }
 
-                // Собираем запись
                 const entry = {
                     id: Date.now(),
                     name, phone, datetime, message,
                     createdAt: new Date().toISOString()
                 };
 
-                // Сохраняем в localStorage (демонстрация; в реале нужно отправлять на сервер)
+                // Сохраняем в localStorage
                 const key = 'pulpsave_inquiries_v1';
                 const existing = JSON.parse(localStorage.getItem(key) || '[]');
                 existing.push(entry);
@@ -824,7 +862,6 @@
                 notice.style.display = 'block';
                 notice.textContent = 'Спасибо! Обращение зарегистрировано локально. Мы свяжемся с вами.';
                 
-                // Очистка полей (осторожно — оставляем телефон для удобства)
                 document.getElementById('message').value = '';
                 document.getElementById('datetime').value = '';
             });
@@ -835,6 +872,29 @@
                 document.getElementById('datetime').value = '';
                 document.getElementById('message').value = '';
                 notice.style.display = 'none';
+            });
+        })();
+    </script>
+
+    <!-- Маленький отдельный скрипт только для плавающей кнопки -->
+    <script>
+        (function(){
+            const buyBtn = document.getElementById('buyFloatBtn');
+            if (!buyBtn) return;
+
+            buyBtn.addEventListener('click', function (e) {
+                const target = document.getElementById('inquiry');
+                if (!target) return;
+                // Плавно прокручиваем к форме
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                // Через небольшую задержку ставим фокус в поле "Имя" для удобства и доступности
+                setTimeout(function(){
+                    const firstInput = target.querySelector('input, textarea, button, [tabindex]');
+                    if (firstInput && typeof firstInput.focus === 'function') {
+                        firstInput.focus({ preventScroll: true });
+                    }
+                }, 400);
             });
         })();
     </script>
